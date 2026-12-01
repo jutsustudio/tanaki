@@ -9,6 +9,7 @@ use crate::{db, thumb, util};
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
+use std::fmt::Write as _;
 use std::fs::{self, File};
 use std::io;
 use std::path::{Path, PathBuf};
@@ -261,7 +262,8 @@ fn scan_series(lib: &Library, dir: &str, conn: &Connection, ts: i64) -> io::Resu
 
     let mut sig = format!("v{};", db::SCHEMA_VERSION);
     for f in cbzs.iter().chain(&series_json).chain(&cover) {
-        sig.push_str(&format!("{}:{}:{};", f.name, f.size, f.mtime));
+        // Writing to a String is infallible.
+        let _ = write!(sig, "{}:{}:{};", f.name, f.size, f.mtime);
     }
     let old_sig: Option<String> = conn
         .query_row("SELECT sig FROM series WHERE dir = ?1", [dir], |r| r.get(0))
@@ -367,11 +369,10 @@ fn scan_series(lib: &Library, dir: &str, conn: &Connection, ts: i64) -> io::Resu
         *seen.entry(util::number_string(b.number_sort)).or_default() += 1;
     }
     for b in &mut books {
-        let key = util::number_string(b.number_sort);
-        b.id = if b.numbered && seen[&key] == 1 {
-            util::stable_id(&format!("{id}#{key}"))
-        } else {
-            util::stable_id(&format!("{id}/{}", b.stem))
+        let key = b.numbered.then(|| util::number_string(b.number_sort));
+        b.id = match key {
+            Some(k) if seen[&k] == 1 => util::stable_id(&format!("{id}#{k}")),
+            _ => util::stable_id(&format!("{id}/{}", b.stem)),
         };
         if b.parsed
             && let Some(&c) = created_by_id.get(&b.id)
@@ -407,7 +408,7 @@ fn scan_series(lib: &Library, dir: &str, conn: &Connection, ts: i64) -> io::Resu
     }
     let release_date = match meta.year {
         Some(y) => util::iso_date(Some(y), None, None),
-        None => books.iter().filter_map(|b| b.info.release_date.clone()).min(),
+        None => books.iter().filter_map(|b| b.info.release_date.as_deref()).min().map(str::to_owned),
     };
     let summary_book = books.iter().find(|b| !b.info.summary.is_empty());
     let links = meta
