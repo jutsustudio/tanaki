@@ -152,7 +152,7 @@ pub fn number_from_name(stem: &str) -> Option<f32> {
 
 /// Chapter number as text without a trailing `.0`: 10.0 -> `10`, 10.5 -> `10.5`.
 pub fn number_string(n: f32) -> String {
-    format!("{n}")
+    if n.fract() == 0.0 { format!("{}", n as i64) } else { format!("{n}") }
 }
 
 /// Image MIME type from a file name's extension, or None for non-images.
