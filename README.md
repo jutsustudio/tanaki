@@ -18,6 +18,7 @@
 <p align="center">A tiny, fast server for a folder of CBZ files that speaks Komga's API.</p>
 
 <p align="center">
+  <a href="https://mangaki.app/tanaki/">Website</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#library-layout">Library layout</a> ·
   <a href="#api">API</a> ·
@@ -304,7 +305,8 @@ library for benchmarks.
 
 ## Related
 
-- [Mangaki](https://github.com/jutsustudio/mangaki): the iOS reader tanaki was built for.
+- [Mangaki](https://mangaki.app/): the iOS reader tanaki was built for
+  ([source](https://github.com/jutsustudio/mangaki)).
 - [Komga](https://komga.org): the full comics server whose API tanaki implements. tanaki is
   not affiliated with the Komga project.
 
