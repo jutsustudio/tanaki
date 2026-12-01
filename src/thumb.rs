@@ -22,7 +22,7 @@ pub fn make_thumbnail(img: &[u8]) -> Result<Vec<u8>, String> {
         image = image.thumbnail(MAX_WIDTH, u32::MAX);
     }
     let mut out = Vec::new();
-    JpegEncoder::new_with_quality(&mut out, 80).encode_image(&image.to_rgb8()).map_err(|e| e.to_string())?;
+    JpegEncoder::new_with_quality(&mut out, 80).encode_image(&image.into_rgb8()).map_err(|e| e.to_string())?;
     Ok(out)
 }
 

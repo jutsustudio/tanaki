@@ -157,16 +157,17 @@ pub fn number_string(n: f32) -> String {
 
 /// Image MIME type from a file name's extension, or None for non-images.
 pub fn mime_from_ext(name: &str) -> Option<&'static str> {
+    const IMAGE_EXTENSIONS: [(&str, &str); 7] = [
+        ("jpg", "image/jpeg"),
+        ("jpeg", "image/jpeg"),
+        ("png", "image/png"),
+        ("webp", "image/webp"),
+        ("gif", "image/gif"),
+        ("avif", "image/avif"),
+        ("jxl", "image/jxl"),
+    ];
     let (_, ext) = name.rsplit_once('.')?;
-    match ext.to_ascii_lowercase().as_str() {
-        "jpg" | "jpeg" => Some("image/jpeg"),
-        "png" => Some("image/png"),
-        "webp" => Some("image/webp"),
-        "gif" => Some("image/gif"),
-        "avif" => Some("image/avif"),
-        "jxl" => Some("image/jxl"),
-        _ => None,
-    }
+    IMAGE_EXTENSIONS.iter().find_map(|(suffix, mime)| ext.eq_ignore_ascii_case(suffix).then_some(*mime))
 }
 
 #[cfg(test)]

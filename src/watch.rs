@@ -17,12 +17,13 @@ pub fn watch(
     quiet: Duration,
     max_wait: Duration,
 ) -> notify::Result<RecommendedWatcher> {
-    let (tx, rx) = mpsc::channel();
+    // One pending signal is all settle() needs, so a burst cannot outrun the reader.
+    let (tx, rx) = mpsc::sync_channel(1);
     let mut watcher = notify::recommended_watcher(move |res: notify::Result<notify::Event>| {
         if let Ok(ev) = res
             && !matches!(ev.kind, EventKind::Access(_))
         {
-            let _ = tx.send(());
+            let _ = tx.try_send(());
         }
     })?;
     watcher.watch(root, RecursiveMode::Recursive)?;

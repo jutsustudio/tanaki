@@ -48,7 +48,7 @@ pub fn read_cbz(path: &Path) -> io::Result<Cbz> {
     let mut comic_info = None;
     for i in 0..zip.len() {
         let entry = zip.by_index_raw(i).map_err(io::Error::other)?;
-        let name = entry.name().map_err(io::Error::other)?.into_owned();
+        let name = entry.name().map_err(io::Error::other)?;
         if entry.is_dir() || skipped(&name) {
             continue;
         }
@@ -66,12 +66,16 @@ pub fn read_cbz(path: &Path) -> io::Result<Cbz> {
             return Err(invalid(format!("{name}: encrypted")));
         }
         let offset = entry.data_start().ok_or_else(|| invalid(format!("{name}: no data offset")))?;
-        cbz.pages.push(PageEntry { name, mime, offset, csize: entry.compressed_size(), size: entry.size(), deflate });
+        let (csize, size) = (entry.compressed_size(), entry.size());
+        cbz.pages.push(PageEntry { name: name.into_owned(), mime, offset, csize, size, deflate });
     }
     if let Some(i) = comic_info {
         let mut bytes = Vec::new();
-        zip.by_index(i).map_err(io::Error::other)?.take(1 << 20).read_to_end(&mut bytes)?;
-        cbz.comic_info = Some(String::from_utf8_lossy(&bytes).into_owned());
+        // Metadata is optional: a damaged ComicInfo.xml must not fail the whole book.
+        if zip.by_index(i).map_err(io::Error::other).and_then(|e| e.take(1 << 20).read_to_end(&mut bytes)).is_ok() {
+            let text = String::from_utf8(bytes).unwrap_or_else(|e| String::from_utf8_lossy(e.as_bytes()).into_owned());
+            cbz.comic_info = Some(text);
+        }
     }
     cbz.pages.sort_by(|a, b| util::natural_cmp(&a.name, &b.name));
     Ok(cbz)

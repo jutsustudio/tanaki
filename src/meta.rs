@@ -97,12 +97,12 @@ pub struct ComicInfo {
 /// None when the XML is not a ComicInfo document at all.
 pub fn parse_comic_info(xml: &str) -> Option<ComicInfo> {
     let xml = xml.trim_start_matches('\u{feff}');
-    if root_name(xml)? != "ComicInfo" {
+    if !is_comic_info(xml) {
         return None;
     }
     let raw: Raw = quick_xml::de::from_str(xml).ok()?;
-    let num = |v: &Option<String>| clean(v.clone()).and_then(|s| s.parse::<u32>().ok());
-    let int = |v: &Option<String>| clean(v.clone()).and_then(|s| s.parse::<i32>().ok());
+    let num = |v: &Option<String>| v.as_deref().and_then(|s| s.trim().parse::<u32>().ok());
+    let int = |v: &Option<String>| v.as_deref().and_then(|s| s.trim().parse::<i32>().ok());
     let mut authors = Vec::new();
     for (text, role) in [
         (&raw.writer, "writer"),
@@ -149,14 +149,14 @@ pub fn parse_comic_info(xml: &str) -> Option<ComicInfo> {
     })
 }
 
-/// Name of the document's root element (serde does not check it).
-fn root_name(xml: &str) -> Option<String> {
+/// Whether the root element is `ComicInfo` (serde does not check it).
+fn is_comic_info(xml: &str) -> bool {
     use quick_xml::events::Event;
     let mut reader = quick_xml::Reader::from_str(xml);
     loop {
-        match reader.read_event().ok()? {
-            Event::Start(e) | Event::Empty(e) => return Some(e.name().as_ref().to_string()),
-            Event::Eof => return None,
+        match reader.read_event() {
+            Ok(Event::Start(e) | Event::Empty(e)) => return e.name().as_ref() == "ComicInfo",
+            Ok(Event::Eof) | Err(_) => return false,
             _ => {}
         }
     }

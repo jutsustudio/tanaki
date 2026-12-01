@@ -58,7 +58,9 @@ fn open(path: &Path) -> Result<Connection, Box<dyn std::error::Error + Send + Sy
         // The index is derived data: start a fresh file instead of migrating, so new
         // settings such as the page size apply too. Only happens before readers open it.
         drop(conn);
-        for suffix in ["", "-wal", "-shm"] {
+        // Sidecars first: a stale WAL or journal must never be replayed into the file
+        // this loop is about to create.
+        for suffix in ["-wal", "-shm", "-journal", ""] {
             let mut p = path.as_os_str().to_owned();
             p.push(suffix);
             match std::fs::remove_file(&p) {
@@ -82,14 +84,14 @@ fn open(path: &Path) -> Result<Connection, Box<dyn std::error::Error + Send + Sy
 pub struct Pool {
     path: PathBuf,
     idle: Mutex<Vec<Connection>>,
-    slots: Semaphore,
+    slots: Arc<Semaphore>,
 }
 
 const MAX_READERS: usize = 8;
 
 impl Pool {
     pub fn new(path: PathBuf) -> Arc<Self> {
-        Arc::new(Self { path, idle: Mutex::new(Vec::new()), slots: Semaphore::new(MAX_READERS) })
+        Arc::new(Self { path, idle: Mutex::new(Vec::new()), slots: Arc::new(Semaphore::new(MAX_READERS)) })
     }
 
     /// Runs `f` on a pooled connection off the async workers.
@@ -98,9 +100,17 @@ impl Pool {
         T: Send + 'static,
         F: FnOnce(&Connection) -> rusqlite::Result<T> + Send + 'static,
     {
-        let _slot = self.slots.acquire().await.map_err(io::Error::other)?;
+        // The slot moves into the blocking task: a request cancelled while its query
+        // runs must not free a slot, or the pool could open more than MAX_READERS.
+        let slot = self.slots.clone().acquire_owned().await.map_err(io::Error::other)?;
         let pool = self.clone();
-        tokio::task::spawn_blocking(move || pool.read(f)).await?.map_err(io::Error::other)
+        tokio::task::spawn_blocking(move || {
+            let out = pool.read(f);
+            drop(slot);
+            out
+        })
+        .await?
+        .map_err(io::Error::other)
     }
 
     fn read<T>(&self, f: impl FnOnce(&Connection) -> rusqlite::Result<T>) -> rusqlite::Result<T> {

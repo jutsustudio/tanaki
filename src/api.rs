@@ -298,7 +298,7 @@ async fn paged(app: &App, p: Paging, count_sql: String, rows_sql: String, args: 
         .run(move |c| {
             let total: u64 =
                 c.prepare_cached(&count_sql)?.query_row(rusqlite::params_from_iter(&args), |r| r.get(0))?;
-            let all = args.iter().cloned().chain([Value::Integer(limit), Value::Integer(offset)]);
+            let all = args.into_iter().chain([Value::Integer(limit), Value::Integer(offset)]);
             let items = c
                 .prepare_cached(&rows_sql)?
                 .query_map(rusqlite::params_from_iter(all), |r| r.get::<_, String>(0))?
@@ -349,8 +349,7 @@ async fn series_list(State(app): S, Query(q): Query<Vec<(String, String)>>) -> R
     };
     let dir = if desc { "DESC" } else { "ASC" };
     let search = q.iter().find(|(k, _)| k == "search").map(|(_, v)| v.trim().to_lowercase()).filter(|s| !s.is_empty());
-    let filter = if search.is_some() { "WHERE instr(search, ?1) > 0" } else { "" };
-    let n = if search.is_some() { 2 } else { 1 };
+    let (filter, n) = if search.is_some() { ("WHERE instr(search, ?1) > 0", 2) } else { ("", 1) };
     let rows = format!("SELECT dto FROM series {filter} ORDER BY {col} {dir}, id {dir} LIMIT ?{n} OFFSET ?{}", n + 1);
     let count = format!("SELECT count(*) FROM series {filter}");
     paged(&app, p, count, rows, search.map(Value::Text).into_iter().collect()).await
@@ -384,7 +383,7 @@ fn not_modified(headers: &HeaderMap, etag: &str) -> bool {
         .is_some_and(|v| v.split(',').any(|t| t.trim() == etag || t.trim() == "*"))
 }
 
-fn cached(etag: &str, mime: &str, body: Option<Vec<u8>>) -> Response {
+fn cached(etag: &str, mime: &'static str, body: Option<Vec<u8>>) -> Response {
     let mut r = match body {
         Some(b) => Response::new(Body::from(b)),
         None => {
@@ -397,9 +396,7 @@ fn cached(etag: &str, mime: &str, body: Option<Vec<u8>>) -> Response {
     if let Ok(v) = HeaderValue::from_str(etag) {
         h.insert(header::ETAG, v);
     }
-    if let Ok(v) = HeaderValue::from_str(mime) {
-        h.insert(header::CONTENT_TYPE, v);
-    }
+    h.insert(header::CONTENT_TYPE, HeaderValue::from_static(mime));
     r
 }
 

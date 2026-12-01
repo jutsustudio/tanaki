@@ -2,6 +2,7 @@
 //! Locks, read progress and other features this server lacks are fixed values.
 
 use serde::{Deserialize, Serialize};
+use std::fmt::Write as _;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct AuthorDto {
@@ -188,7 +189,11 @@ pub fn library_json(id: &str, name: &str) -> String {
 /// `sorted` says whether the request carried a sort.
 pub fn page_json(items: &[String], page: u32, size: u32, total: u64, sorted: bool) -> String {
     let total_pages = if size == 0 { 1 } else { total.div_ceil(size as u64) };
-    let sort = format!(r#"{{"empty":{},"sorted":{sorted},"unsorted":{}}}"#, !sorted, !sorted);
+    let sort = if sorted {
+        r#"{"empty":false,"sorted":true,"unsorted":false}"#
+    } else {
+        r#"{"empty":true,"sorted":false,"unsorted":true}"#
+    };
     let mut out = String::with_capacity(items.iter().map(|s| s.len() + 1).sum::<usize>() + 512);
     out.push_str(r#"{"content":["#);
     for (i, item) in items.iter().enumerate() {
@@ -197,14 +202,15 @@ pub fn page_json(items: &[String], page: u32, size: u32, total: u64, sorted: boo
         }
         out.push_str(item);
     }
-    out.push_str(&format!(
+    let _ = write!(
+        out,
         r#"],"pageable":{{"pageNumber":{page},"pageSize":{size},"sort":{sort},"offset":{offset},"paged":true,"unpaged":false}},"last":{last},"totalPages":{total_pages},"totalElements":{total},"first":{first},"size":{size},"number":{page},"sort":{sort},"numberOfElements":{n},"empty":{empty}}}"#,
         offset = page as u64 * size as u64,
         last = page as u64 + 1 >= total_pages,
         first = page == 0,
         n = items.len(),
         empty = items.is_empty(),
-    ));
+    );
     out
 }
 
