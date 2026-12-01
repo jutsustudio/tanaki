@@ -177,7 +177,6 @@ impl Limiter {
         Some(left.as_secs() + 1)
     }
 
-    /// Records that `ip` sent the wrong credential `cred`.
     fn failed(&self, ip: IpAddr, cred: &[u8]) {
         let hash = self.hasher.hash_one(cred);
         let mut map = self.failures.lock().unwrap();

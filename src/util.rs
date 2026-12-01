@@ -45,7 +45,6 @@ pub fn iso_date(year: Option<i32>, month: Option<u32>, day: Option<u32>) -> Opti
     Some(format!("{year:04}-{month:02}-{day:02}"))
 }
 
-/// Number of days in a month, accounting for leap years.
 fn days_in_month(year: i32, month: u32) -> u32 {
     match month {
         1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
@@ -113,7 +112,6 @@ pub fn byte_size(bytes: u64) -> String {
     }
 }
 
-/// Insert `,` separators every three digits of an integer.
 fn group_thousands(n: u64) -> String {
     let digits = n.to_string();
     let mut out = String::with_capacity(digits.len() + digits.len() / 3);

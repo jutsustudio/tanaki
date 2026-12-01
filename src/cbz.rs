@@ -11,7 +11,6 @@ use zip::CompressionMethod;
 /// One image entry of a CBZ, in reading order.
 #[derive(Debug, Clone, PartialEq)]
 pub struct PageEntry {
-    /// Full entry name inside the archive.
     pub name: String,
     pub mime: &'static str,
     /// Absolute file offset of the entry's (possibly compressed) data.
