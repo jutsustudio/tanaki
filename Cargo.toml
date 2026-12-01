@@ -1,0 +1,38 @@
+[package]
+name = "tanaki"
+version = "0.1.0"
+edition = "2024"
+description = "A tiny, fast server for a folder of CBZ files that speaks Komga's API"
+license = "MIT"
+repository = "https://github.com/jutsustudio/tanaki"
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio", "query", "json"] }
+flate2 = "1.1.11"
+hyper = { version = "1.12", features = ["http1", "server"] }
+hyper-util = { version = "0.1.21", features = ["tokio", "server-graceful", "http1"] }
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+imagesize = { version = "0.15.0", default-features = false, features = ["jpeg", "png", "webp", "gif", "heif"] }
+notify = "8.2.2"
+qrcode = { version = "0.14.1", default-features = false }
+quick-xml = { version = "0.42.0", features = ["serialize"] }
+rusqlite = { version = "0.42.0", features = ["bundled", "fallible_uint"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tokio = { version = "1.54.1", default-features = false, features = ["rt-multi-thread", "net", "macros", "sync", "time", "signal"] }
+tower-service = "0.3.3"
+zip = { version = "9.5.1", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+
+# Image decoding in tests is slow unoptimised.
+[profile.dev.package."*"]
+opt-level = 2

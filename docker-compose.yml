@@ -1,0 +1,20 @@
+# docker compose up -d --build
+# Index and thumbnails go to ./data on the host (chown 65534 or chmod 777); user and password come from secrets.env (chmod 600).
+
+services:
+  tanaki:
+    build: .
+    image: tanaki:local
+    restart: unless-stopped
+    env_file: secrets.env
+    ports:
+      - "${PORT:-25600}:25600"
+    volumes:
+      - ./data:/data
+      # Library folder with one subfolder of CBZ files per series.
+      - ${LIBRARY_DIR:-./library}:/library:ro
+    healthcheck:
+      test: ["CMD", "/tanaki", "healthcheck"]
+      interval: 60s
+      timeout: 5s
+      retries: 3

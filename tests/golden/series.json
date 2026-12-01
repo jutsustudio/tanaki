@@ -1,0 +1,226 @@
+{
+  "content": [
+    {
+      "booksCount": 1,
+      "booksInProgressCount": 0,
+      "booksMetadata": {
+        "authors": [],
+        "created": "<ts>",
+        "lastModified": "<ts>",
+        "notableEntities": [],
+        "releaseDate": null,
+        "summary": "",
+        "summaryNumber": "",
+        "tags": []
+      },
+      "booksReadCount": 0,
+      "booksUnreadCount": 1,
+      "created": "<ts>",
+      "deleted": false,
+      "fileLastModified": "<ts>",
+      "id": "ecec3939c0c93840",
+      "lastModified": "<ts>",
+      "libraryId": "lib1",
+      "metadata": {
+        "ageRating": null,
+        "ageRatingLock": false,
+        "alternateTitles": [],
+        "alternateTitlesLock": false,
+        "created": "<ts>",
+        "genres": [],
+        "genresLock": false,
+        "language": "",
+        "languageLock": false,
+        "lastModified": "<ts>",
+        "links": [],
+        "linksLock": false,
+        "publisher": "",
+        "publisherLock": false,
+        "readingDirection": "",
+        "readingDirectionLock": false,
+        "sharingLabels": [],
+        "sharingLabelsLock": false,
+        "status": "ONGOING",
+        "statusLock": false,
+        "summary": "",
+        "summaryLock": false,
+        "tags": [],
+        "tagsLock": false,
+        "title": "Broken",
+        "titleLock": false,
+        "titleSort": "Broken",
+        "titleSortLock": false,
+        "totalBookCount": null,
+        "totalBookCountLock": false,
+        "type": null
+      },
+      "name": "Broken",
+      "oneshot": false,
+      "url": "Broken"
+    },
+    {
+      "booksCount": 3,
+      "booksInProgressCount": 0,
+      "booksMetadata": {
+        "authors": [
+          {
+            "name": "Mira Okafor",
+            "role": "writer"
+          },
+          {
+            "name": "Tomas Reyes",
+            "role": "penciller"
+          }
+        ],
+        "created": "<ts>",
+        "lastModified": "<ts>",
+        "notableEntities": [],
+        "releaseDate": "2018-01-01",
+        "summary": "",
+        "summaryNumber": "",
+        "tags": []
+      },
+      "booksReadCount": 0,
+      "booksUnreadCount": 3,
+      "created": "<ts>",
+      "deleted": false,
+      "fileLastModified": "<ts>",
+      "id": "90d7aba6b9a0d0db",
+      "lastModified": "<ts>",
+      "libraryId": "lib1",
+      "metadata": {
+        "ageRating": 16,
+        "ageRatingLock": false,
+        "alternateTitles": [
+          {
+            "label": "Alternative",
+            "title": "네온 잉어"
+          }
+        ],
+        "alternateTitlesLock": false,
+        "created": "<ts>",
+        "genres": [
+          "Action"
+        ],
+        "genresLock": false,
+        "language": "ko",
+        "languageLock": false,
+        "lastModified": "<ts>",
+        "links": [
+          {
+            "label": "my-shelf",
+            "url": "https://example.org/s"
+          }
+        ],
+        "linksLock": false,
+        "publisher": "Tide Press",
+        "publisherLock": false,
+        "readingDirection": "WEBTOON",
+        "readingDirectionLock": false,
+        "sharingLabels": [],
+        "sharingLabelsLock": false,
+        "status": "ENDED",
+        "statusLock": false,
+        "summary": "S",
+        "summaryLock": false,
+        "tags": [
+          "Dungeon"
+        ],
+        "tagsLock": false,
+        "title": "Neon Koi",
+        "titleLock": false,
+        "titleSort": "Neon Koi",
+        "titleSortLock": false,
+        "totalBookCount": null,
+        "totalBookCountLock": false,
+        "type": "manhwa"
+      },
+      "name": "Neon Koi",
+      "oneshot": false,
+      "url": "Neon Koi"
+    },
+    {
+      "booksCount": 1,
+      "booksInProgressCount": 0,
+      "booksMetadata": {
+        "authors": [],
+        "created": "<ts>",
+        "lastModified": "<ts>",
+        "notableEntities": [],
+        "releaseDate": null,
+        "summary": "",
+        "summaryNumber": "",
+        "tags": []
+      },
+      "booksReadCount": 0,
+      "booksUnreadCount": 1,
+      "created": "<ts>",
+      "deleted": false,
+      "fileLastModified": "<ts>",
+      "id": "2b8c98f9ff0da28f",
+      "lastModified": "<ts>",
+      "libraryId": "lib1",
+      "metadata": {
+        "ageRating": null,
+        "ageRatingLock": false,
+        "alternateTitles": [],
+        "alternateTitlesLock": false,
+        "created": "<ts>",
+        "genres": [],
+        "genresLock": false,
+        "language": "",
+        "languageLock": false,
+        "lastModified": "<ts>",
+        "links": [],
+        "linksLock": false,
+        "publisher": "",
+        "publisherLock": false,
+        "readingDirection": "",
+        "readingDirectionLock": false,
+        "sharingLabels": [],
+        "sharingLabelsLock": false,
+        "status": "ONGOING",
+        "statusLock": false,
+        "summary": "",
+        "summaryLock": false,
+        "tags": [],
+        "tagsLock": false,
+        "title": "Ёжик в тумане",
+        "titleLock": false,
+        "titleSort": "Ёжик в тумане",
+        "titleSortLock": false,
+        "totalBookCount": null,
+        "totalBookCountLock": false,
+        "type": null
+      },
+      "name": "Ёжик в тумане",
+      "oneshot": false,
+      "url": "Ёжик в тумане"
+    }
+  ],
+  "empty": false,
+  "first": true,
+  "last": true,
+  "number": 0,
+  "numberOfElements": 3,
+  "pageable": {
+    "offset": 0,
+    "pageNumber": 0,
+    "pageSize": 20,
+    "paged": true,
+    "sort": {
+      "empty": false,
+      "sorted": true,
+      "unsorted": false
+    },
+    "unpaged": false
+  },
+  "size": 20,
+  "sort": {
+    "empty": false,
+    "sorted": true,
+    "unsorted": false
+  },
+  "totalElements": 3,
+  "totalPages": 1
+}

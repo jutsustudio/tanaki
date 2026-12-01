@@ -1,0 +1,29 @@
+[
+  {
+    "fileName": "p1.png",
+    "height": 960,
+    "mediaType": "image/png",
+    "number": 1,
+    "size": "108 B",
+    "sizeBytes": 108,
+    "width": 640
+  },
+  {
+    "fileName": "p2.png",
+    "height": 7,
+    "mediaType": "image/png",
+    "number": 2,
+    "size": "133 B",
+    "sizeBytes": 133,
+    "width": 5
+  },
+  {
+    "fileName": "p10.png",
+    "height": 2,
+    "mediaType": "image/png",
+    "number": 3,
+    "size": "82 B",
+    "sizeBytes": 82,
+    "width": 2
+  }
+]

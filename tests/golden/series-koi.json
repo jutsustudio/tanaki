@@ -1,0 +1,81 @@
+{
+  "booksCount": 3,
+  "booksInProgressCount": 0,
+  "booksMetadata": {
+    "authors": [
+      {
+        "name": "Mira Okafor",
+        "role": "writer"
+      },
+      {
+        "name": "Tomas Reyes",
+        "role": "penciller"
+      }
+    ],
+    "created": "<ts>",
+    "lastModified": "<ts>",
+    "notableEntities": [],
+    "releaseDate": "2018-01-01",
+    "summary": "",
+    "summaryNumber": "",
+    "tags": []
+  },
+  "booksReadCount": 0,
+  "booksUnreadCount": 3,
+  "created": "<ts>",
+  "deleted": false,
+  "fileLastModified": "<ts>",
+  "id": "90d7aba6b9a0d0db",
+  "lastModified": "<ts>",
+  "libraryId": "lib1",
+  "metadata": {
+    "ageRating": 16,
+    "ageRatingLock": false,
+    "alternateTitles": [
+      {
+        "label": "Alternative",
+        "title": "네온 잉어"
+      }
+    ],
+    "alternateTitlesLock": false,
+    "created": "<ts>",
+    "genres": [
+      "Action"
+    ],
+    "genresLock": false,
+    "language": "ko",
+    "languageLock": false,
+    "lastModified": "<ts>",
+    "links": [
+      {
+        "label": "my-shelf",
+        "url": "https://example.org/s"
+      }
+    ],
+    "linksLock": false,
+    "publisher": "Tide Press",
+    "publisherLock": false,
+    "readingDirection": "WEBTOON",
+    "readingDirectionLock": false,
+    "sharingLabels": [],
+    "sharingLabelsLock": false,
+    "status": "ENDED",
+    "statusLock": false,
+    "summary": "S",
+    "summaryLock": false,
+    "tags": [
+      "Dungeon"
+    ],
+    "tagsLock": false,
+    "title": "Neon Koi",
+    "titleLock": false,
+    "titleSort": "Neon Koi",
+    "titleSortLock": false,
+    "totalBookCount": null,
+    "totalBookCountLock": false,
+    "type": "manhwa"
+  },
+  "name": "Neon Koi",
+  "oneshot": false,
+  "url": "Neon Koi"
+}

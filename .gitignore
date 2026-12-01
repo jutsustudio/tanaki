@@ -1,0 +1,9 @@
+/target
+/.delegate
+/data
+/library
+secrets.env
+.env
+*.db
+*.db-wal
+*.db-shm

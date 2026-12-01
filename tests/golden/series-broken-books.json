@@ -1,0 +1,80 @@
+{
+  "content": [
+    {
+      "created": "<ts>",
+      "deleted": false,
+      "fileHash": "",
+      "fileLastModified": "<ts>",
+      "id": "2bd3bef9599e0139",
+      "lastModified": "<ts>",
+      "libraryId": "lib1",
+      "media": {
+        "comment": "ERR_1002: invalid Zip archive: Could not find EOCD",
+        "epubDivinaCompatible": false,
+        "epubIsKepub": false,
+        "mediaProfile": "DIVINA",
+        "mediaType": "application/zip",
+        "pagesCount": 0,
+        "status": "ERROR"
+      },
+      "metadata": {
+        "authors": [],
+        "authorsLock": false,
+        "created": "<ts>",
+        "isbn": "",
+        "isbnLock": false,
+        "lastModified": "<ts>",
+        "links": [],
+        "linksLock": false,
+        "notableEntities": [],
+        "notableEntitiesLock": false,
+        "number": "1",
+        "numberLock": false,
+        "numberSort": 1.0,
+        "numberSortLock": false,
+        "releaseDate": null,
+        "releaseDateLock": false,
+        "summary": "",
+        "summaryLock": false,
+        "tags": [],
+        "tagsLock": false,
+        "title": "0001",
+        "titleLock": false
+      },
+      "name": "0001",
+      "number": 1,
+      "oneshot": false,
+      "readProgress": null,
+      "seriesId": "ecec3939c0c93840",
+      "seriesTitle": "Broken",
+      "size": "9 B",
+      "sizeBytes": 9,
+      "url": "Broken/0001.cbz"
+    }
+  ],
+  "empty": false,
+  "first": true,
+  "last": true,
+  "number": 0,
+  "numberOfElements": 1,
+  "pageable": {
+    "offset": 0,
+    "pageNumber": 0,
+    "pageSize": 20,
+    "paged": true,
+    "sort": {
+      "empty": true,
+      "sorted": false,
+      "unsorted": true
+    },
+    "unpaged": false
+  },
+  "size": 20,
+  "sort": {
+    "empty": true,
+    "sorted": false,
+    "unsorted": true
+  },
+  "totalElements": 1,
+  "totalPages": 1
+}

@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{
+  --bg:#000000; --card:#1c1c1e; --card2:#2c2c2e;
+  --ink:#ffffff; --dim:#8e8e93; --pill:#2c2c2e; --pill2:#3a3a3c;
+  --cream:#ffffff; --dark:#000000;
+  --ver:#fd4333; --ver2:#c42a1d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:880px;background:var(--bg);
+  font-family:'Inter',-apple-system,'Helvetica Neue',Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);
+  grid-template-rows:272px 272px 252px;gap:16px;padding:40px;height:880px}
+.c{background:var(--card);border-radius:22px;padding:30px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column}
+h2{font-size:38px;line-height:1.06;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
+h2.sm{font-size:32px}
+h2.xs{font-size:28px}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,monospace}
+.cap{font-size:13px;color:var(--dim);letter-spacing:.01em}
+.spacer{flex:1}
+.raised{background:linear-gradient(160deg,#3a3a3c,#242426);
+  box-shadow:0 18px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* A — folder in, Komga out */
+.a{grid-column:1/3;grid-row:1}
+.a .viz{display:flex;align-items:flex-end;gap:26px;margin-top:auto}
+.tree{border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.75;color:#b4b4b4;width:190px}
+.tree .d{color:#efefef}
+.tree .x{color:#5c5c5e}
+.arrow{color:var(--dim);font-size:24px;padding-bottom:42px}
+.req{border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.75;color:#b4b4b4}
+.req b{color:var(--ver);font-weight:500}
+.req .ok{color:#efefef}
+.req .x{color:#5c5c5e}
+
+/* B — pread */
+.b{grid-column:3;grid-row:1}
+.pages{position:relative;height:100px;margin-bottom:auto}
+.pg{position:absolute;width:62px;height:88px;border-radius:9px;top:4px}
+.pg i{position:absolute;left:9px;right:9px;height:5px;border-radius:3px;background:#5c5c5e}
+.pg.hot{background:linear-gradient(160deg,var(--ver),var(--ver2));box-shadow:0 14px 26px rgba(253,67,51,.28)}
+.pg.hot i{background:rgba(255,255,255,.55)}
+
+/* C — throughput rows */
+.c4{grid-column:4;grid-row:1/3}
+.rows{display:flex;flex-direction:column;gap:9px;margin-bottom:auto}
+.row{background:var(--pill);border-radius:9px;padding:11px 13px;display:flex;
+  justify-content:space-between;font-size:13px;color:#b4b4b4}
+.row.hi{background:var(--pill2);color:#efefef}
+.row b{font-weight:500}
+.row .v{font-variant-numeric:tabular-nums}
+
+/* D — renames */
+.d4{grid-column:1;grid-row:2/4}
+.chips{position:relative;height:190px;margin-top:auto;margin-bottom:10px}
+.chip{position:absolute;background:linear-gradient(150deg,#3a3a3c,#2a2a2c);
+  border-radius:999px;padding:9px 17px;font-size:12px;color:#c2c2c2;white-space:nowrap;
+  box-shadow:0 12px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07)}
+.chip b{color:var(--ver);font-weight:500}
+
+/* E — wordmark */
+.e{grid-column:2/4;grid-row:2;background:var(--cream);align-items:center;
+  justify-content:center;text-align:center;padding:30px 40px}
+.brand{display:flex;align-items:center;gap:22px}
+.brand img{width:96px;height:96px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.word{font-size:72px;font-weight:700;letter-spacing:-.045em;color:var(--dark);line-height:1}
+.word span{color:var(--ver)}
+.tag{margin-top:24px;font-size:15px;color:#6e6e73;letter-spacing:.005em}
+
+/* F — scan */
+.f{grid-column:2;grid-row:3}
+.num{font-size:26px;font-weight:700;color:#6e6e73}
+.good{font-size:26px;font-weight:700;color:var(--ver)}
+
+/* G — single binary */
+.g{grid-column:3;grid-row:3}
+.bars{display:flex;align-items:flex-end;gap:10px;margin-top:auto;height:74px}
+.bar{width:34px;border-radius:8px 8px 6px 6px;background:linear-gradient(180deg,#3a3a3c,#2c2c2e);
+  box-shadow:0 10px 18px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* H — unmounted disk */
+.h{grid-column:4;grid-row:3}
+.disk{position:relative;width:64px;height:44px;border-radius:12px;margin-top:auto}
+.disk:after{content:'';position:absolute;right:12px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--ver)}
+.disk:before{content:'';position:absolute;left:12px;top:20px;width:26px;height:4px;border-radius:2px;background:#5c5c5e}
+</style></head><body>
+<div class="grid">
+
+  <div class="c a">
+    <h2>A folder of CBZ in,<br>Komga API out</h2>
+    <div class="viz">
+      <div class="tree mono raised">
+        <div class="d">Neon Koi/</div>
+        <div>&nbsp;&nbsp;series.json</div>
+        <div>&nbsp;&nbsp;0001.cbz</div>
+        <div>&nbsp;&nbsp;0010.5.cbz</div>
+        <div class="x">&nbsp;&nbsp;.0011.cbz.part</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="req mono raised">
+        <div class="x">/api/v1</div>
+        <div><b>GET</b> /series?search=koi</div>
+        <div><b>GET</b> /books/{id}/pages</div>
+        <div><b>GET</b> /books/{id}/pages/3</div>
+        <div class="ok">200 · ETag · 304</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="c b">
+    <div class="pages">
+      <div class="pg raised" style="left:0;transform:rotate(-8deg)"><i style="top:14px"></i><i style="top:26px;right:22px"></i></div>
+      <div class="pg raised" style="left:36px;transform:rotate(-3deg)"><i style="top:14px"></i><i style="top:26px;right:18px"></i></div>
+      <div class="pg hot" style="left:74px;transform:rotate(3deg)"><i style="top:14px"></i><i style="top:26px;right:20px"></i><i style="top:38px;right:28px"></i></div>
+    </div>
+    <h2 class="sm">One read<br>per page</h2>
+    <div class="cap mono" style="margin-top:10px">stored zip entry → pread</div>
+  </div>
+
+  <div class="c c4">
+    <div class="rows">
+      <div class="row"><b class="mono">series</b><span class="mono v">30k req/s</span></div>
+      <div class="row"><b class="mono">books</b><span class="mono v">19k req/s</span></div>
+      <div class="row hi"><b class="mono" style="color:var(--ver)">page</b><span class="mono v">49k req/s</span></div>
+      <div class="row"><b class="mono">thumbnail</b><span class="mono v">53k req/s</span></div>
+      <div class="row"><b class="mono">search</b><span class="mono v">21k req/s</span></div>
+    </div>
+    <h2 class="sm">Fast enough<br>to forget<br>it's there</h2>
+    <div class="cap" style="margin-top:12px">25k books, 1M pages, Apple M4</div>
+  </div>
+
+  <div class="c d4">
+    <h2 class="sm">Rename it,<br>the IDs stay</h2>
+    <div class="chips">
+      <div class="chip mono" style="left:2px;top:128px;transform:rotate(-12deg)"><b>Chapter 2</b>.cbz · 920b…8942</div>
+      <div class="chip mono" style="left:22px;top:66px;transform:rotate(-9deg);opacity:.72">0002.cbz · 920b…8942</div>
+      <div class="chip mono" style="left:10px;top:8px;transform:rotate(-15deg);opacity:.4">series.json · source</div>
+    </div>
+    <div class="cap">series by source, books by chapter number</div>
+  </div>
+
+  <div class="c e">
+    <div class="brand">
+      <img src="logo.png" alt="">
+      <div class="word">tana<span>ki</span></div>
+    </div>
+    <div class="tag">a tiny Komga-compatible manga server</div>
+  </div>
+
+  <div class="c f">
+    <h2 class="xs">Rescans only<br>what changed</h2>
+    <div class="spacer"></div>
+    <div style="display:flex;align-items:baseline;gap:16px;white-space:nowrap"><span class="num mono">4.8 s</span><span style="color:#8e8e93;font-size:20px">→</span><span class="good mono">0.06 s</span></div>
+    <div class="cap" style="margin-top:8px">cold scan → nothing changed</div>
+  </div>
+
+  <div class="c g">
+    <h2 class="xs">4 MB static<br>binary</h2>
+    <div class="bars"><div class="bar" style="height:74px;background:linear-gradient(180deg,var(--ver),var(--ver2))"></div><div class="bar" style="height:44px;opacity:.66"></div><div class="bar" style="height:26px;opacity:.42"></div></div>
+    <div class="cap mono" style="margin-top:11px">12 MB RAM when idle</div>
+  </div>
+
+  <div class="c h">
+    <h2 class="xs">Disk unmounted?<br>Index kept.</h2>
+    <div class="disk raised"></div>
+    <div class="cap" style="margin-top:12px">no surprise wipe on a bad mount</div>
+  </div>
+
+</div>
+</body></html>

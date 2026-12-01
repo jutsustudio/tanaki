@@ -1,0 +1,12 @@
+target
+data
+library
+.env
+.env.*
+secrets.env
+.git
+.claude
+.github
+tests
+examples
+*.md
