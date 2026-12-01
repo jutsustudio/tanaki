@@ -6,6 +6,8 @@ use std::sync::Arc;
 use std::time::Duration;
 use tanaki::{api, db, scan, util, watch};
 
+const DEFAULT_BIND: &str = "0.0.0.0:25600";
+
 fn env(key: &str) -> Option<String> {
     std::env::var(key).ok().filter(|v| !v.is_empty())
 }
@@ -19,7 +21,7 @@ fn fail(msg: &str) -> ! {
 /// For container health checks, where the image has no curl.
 fn healthcheck() -> ! {
     use std::io::{Read, Write};
-    let bind = env("TANAKI_BIND").unwrap_or_else(|| "0.0.0.0:25600".into());
+    let bind = env("TANAKI_BIND").unwrap_or_else(|| DEFAULT_BIND.into());
     // A wildcard bind answers on loopback; a specific address only on itself.
     let target = match bind.parse::<SocketAddr>() {
         Ok(a) if a.ip().is_unspecified() => {
@@ -81,7 +83,7 @@ fn main() {
     let root = env("TANAKI_LIBRARY").unwrap_or_else(|| fail("TANAKI_LIBRARY is required"));
     let root = std::fs::canonicalize(&root).unwrap_or_else(|e| fail(&format!("library {root}: {e}")));
     let data = PathBuf::from(env("TANAKI_DATA").unwrap_or_else(|| "data".into()));
-    let bind = env("TANAKI_BIND").unwrap_or_else(|| "0.0.0.0:25600".into());
+    let bind = env("TANAKI_BIND").unwrap_or_else(|| DEFAULT_BIND.into());
     let user = env("TANAKI_USER").unwrap_or_else(|| fail("TANAKI_USER is required"));
     let password = env("TANAKI_PASSWORD").unwrap_or_else(|| fail("TANAKI_PASSWORD is required"));
     let name = env("TANAKI_LIBRARY_NAME")
