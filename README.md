@@ -3,6 +3,7 @@
   <b>tanaki</b> ·
   <a href="https://github.com/jutsustudio/manga-translate">manga-translate</a> ·
   <a href="https://github.com/jutsustudio/novel-translate">novel-translate</a> ·
+  <a href="https://github.com/jutsustudio/chapter-tracker">chapter-tracker</a> ·
   <a href="https://mangaki.app/blog/">Blog</a>
 </p>
 
@@ -318,6 +319,8 @@ library for benchmarks.
   pages and writes CBZ files you can add to a tanaki library.
 - [novel-translate](https://github.com/jutsustudio/novel-translate): translates web novels
   chapter by chapter with any OpenAI-compatible chat model.
+- [chapter-tracker](https://github.com/jutsustudio/chapter-tracker): your own reading list for
+  manga, manhwa, manhua and novels on Cloudflare's free plan.
 - [Komga](https://komga.org): the full comics server whose API tanaki implements. tanaki is
   not affiliated with the Komga project.
 
