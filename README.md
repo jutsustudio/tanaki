@@ -1,4 +1,12 @@
 <p align="center">
+  <a href="https://github.com/jutsustudio/mangaki">Mangaki</a> ·
+  <b>tanaki</b> ·
+  <a href="https://github.com/jutsustudio/manga-translate">manga-translate</a> ·
+  <a href="https://github.com/jutsustudio/novel-translate">novel-translate</a> ·
+  <a href="https://mangaki.app/blog/">Blog</a>
+</p>
+
+<p align="center">
   <img src="docs/hero.png" alt="tanaki: a folder of CBZ in, Komga API out" width="100%">
 </p>
 
@@ -22,8 +30,7 @@
   <a href="#quickstart">Quickstart</a> ·
   <a href="#library-layout">Library layout</a> ·
   <a href="#api">API</a> ·
-  <a href="PERF.md">Performance</a> ·
-  <a href="https://github.com/jutsustudio/mangaki">Mangaki app</a>
+  <a href="PERF.md">Performance</a>
 </p>
 
 ---
@@ -307,6 +314,10 @@ library for benchmarks.
 
 - [Mangaki](https://mangaki.app/): the iOS reader tanaki was built for
   ([source](https://github.com/jutsustudio/mangaki)).
+- [manga-translate](https://github.com/jutsustudio/manga-translate): translates manga and manhwa
+  pages and writes CBZ files you can add to a tanaki library.
+- [novel-translate](https://github.com/jutsustudio/novel-translate): translates web novels
+  chapter by chapter with any OpenAI-compatible chat model.
 - [Komga](https://komga.org): the full comics server whose API tanaki implements. tanaki is
   not affiliated with the Komga project.
 
